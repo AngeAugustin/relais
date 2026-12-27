@@ -17,7 +17,7 @@ const I = { plus: 'M12 5v14M5 12h14', up: 'M12 19V5M5.5 11.5L12 5l6.5 6.5', down
 const NS = 'http://www.w3.org/2000/svg';
 function svg(tag, attrs, ...kids) { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); e.append(...kids); return e; }
 const ic = (k, s = 20) => svg('svg', { width: s, height: s, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', 'stroke-width': 2, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'aria-hidden': 'true' }, svg('path', { d: I[k] }));
-const mark = (w, a = '#17452F') => svg('svg', { width: w, viewBox: '0 0 34 26', 'aria-hidden': 'true' }, svg('rect', { width: 24, height: 18, rx: 5, fill: a }), svg('rect', { x: 18, y: 6, width: 14, height: 20, rx: 5, fill: '#7DBB88' }));
+const mark = (w, a = '#17452F') => svg('svg', { width: w, viewBox: '0 0 34 26', 'aria-hidden': 'true' }, svg('rect', { width: 24, height: 18, rx: 5, fill: a }), svg('rect', { x: 18, y: 6, width: 14, height: 20, rx: 5, fill: '#EF9A68' }));
 const logo = (light) => h('div', { class: 'logo' }, mark(34, light ? '#fff' : undefined), 'Relais');
 const btn = (label, onclick, cls = '', icon, more = {}) => h('button', { type: 'button', class: `btn ${cls}`, onclick, ...more }, icon && ic(icon), label);
 const round = (icon, label, onclick, cls = '') => h('button', { type: 'button', class: `round ${cls}`, 'aria-label': label, title: label, onclick }, ic(icon));
@@ -163,7 +163,7 @@ async function invite() {
   pairing = { id: r.id, secret, ...me };
   const link = `${location.origin}/#p=${r.id}.${C.b64(secret)}`, q = qrcode(0, 'M'); q.addData(link); q.make();
   const n = q.getModuleCount(); let d = ''; for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (q.isDark(y, x)) d += `M${x} ${y}h1v1h-1z`;
-  const box = h('div', { class: 'qr' }, svg('svg', { viewBox: `0 0 ${n} ${n}`, 'shape-rendering': 'crispEdges', role: 'img', 'aria-label': 'QR code de connexion' }, svg('path', { d, fill: '#10241B' })));
+  const box = h('div', { class: 'qr' }, svg('svg', { viewBox: `0 0 ${n} ${n}`, 'shape-rendering': 'crispEdges', role: 'img', 'aria-label': 'QR code de connexion' }, svg('path', { d, fill: '#1C2420' })));
   const left = h('span', { role: 'timer' }), act = btn('Nouveau code', invite, 'mid'), end = Date.now() + r.ms; act.hidden = true;
   const tick = () => { const s = Math.max(0, Math.ceil((end - Date.now()) / 1000)); left.textContent = s ? `Code valable encore ${s >= 60 ? `${Math.floor(s / 60)} min ` : ''}${s % 60} s` : 'Ce code a expiré'; if (!s) { act.hidden = false; box.classList.add('off'); clearInterval(t); } };
   const t = setInterval(tick, 500); tick();

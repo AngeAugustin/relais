@@ -2,6 +2,22 @@
 
 Espace partagé et chiffré entre ton PC et ton iPhone : textes, photos, fichiers.
 
+## Sur ton PC Windows, sans hébergeur
+
+Relais tourne sur le PC. [Tailscale](https://tailscale.com) relie le PC et l'iPhone par un réseau privé et fournit l'adresse en `https://` dont l'iPhone a besoin. Relais n'est pas ouvert à Internet.
+
+1. Sur le PC, installe [Node.js](https://nodejs.org) (version LTS) et [Tailscale](https://tailscale.com/download), puis connecte-toi à Tailscale.
+2. Sur l'iPhone, installe Tailscale depuis l'App Store, connecte-toi avec **le même compte** et active-le.
+3. Sur GitHub : **Code → Download ZIP**. Fais un clic droit sur le fichier, puis **Extraire tout**.
+4. Double-clique sur **Lancer Relais.bat**. La première fois, Tailscale peut afficher un lien : ouvre-le et accepte.
+5. Relais s'ouvre dans le navigateur. Le code d'installation est écrit dans la fenêtre noire.
+
+Ensuite, suis « Première utilisation ». Garde la fenêtre noire ouverte et le PC hors veille pendant que tu utilises Relais. Les données sont dans `%LOCALAPPDATA%\Relais`.
+
+Activer le https inscrit le nom du PC dans un registre public de certificats. Si ce nom contient ton nom, change-le d'abord dans Tailscale.
+
+Pour retirer l'adresse : `tailscale serve --https=443 off`.
+
 ## Mettre en ligne
 
 L'iPhone a besoin d'une adresse en `https://` (obligatoire pour la caméra et le chiffrement). Il faut un hébergeur qui accepte un `Dockerfile`, garde le serveur allumé et fournit un **disque permanent**.

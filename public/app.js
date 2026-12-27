@@ -172,7 +172,7 @@ async function invite() {
   show('invite', h('div', { class: 'page' }, h('div', { class: 'split' },
     h('div', { class: 'l' }, h('div', { class: 'between' }, logo(), btn(others().length ? 'Retour' : 'Plus tard', () => space(), 'soft small')),
       h('div', {}, h('h1', {}, 'Scanne, et tes appareils sont reliés.'), h('ol', { class: 'steps' }, li('Ouvre Relais sur ton iPhone', 'La première fois, scanne avec l’appareil photo pour l’installer.'), li('Vise le code', 'Garde le téléphone à une trentaine de centimètres.'), li('Valide sur cet écran', 'Aucun appareil n’entre sans ton accord.')),
-        local && h('p', { class: 'err' }, 'Adresse locale : ton téléphone ne pourra pas l’ouvrir. Mets Relais en ligne pour le relier.')), safe()),
+        local && h('p', { class: 'err' }, 'Adresse locale : ton téléphone ne pourra pas l’ouvrir. Ouvre Relais avec son adresse en https.')), safe()),
     h('div', { class: 'r dark' }, h('div', { class: 'frame' }, corners(), box), h('div', { class: 'row' }, left, act, btn('Copier le lien', () => copy(link), 'mid small'))))),
   { exit: () => clearInterval(t) });
 }
